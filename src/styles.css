@@ -55,6 +55,7 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-ink: var(--ink);
+  --color-signal: var(--hero-line);
   --color-map-neutral: var(--map-neutral);
   --color-map-visited: var(--map-visited);
   --color-map-residence: var(--map-residence);
@@ -225,4 +226,13 @@
   .ink-sketch .ink-stroke { stroke-dashoffset: 0; animation: none !important; }
   .ink-sketch .ink-trend { stroke-dasharray: none; stroke-dashoffset: 0; }
   .ink-sketch .ink-fade, .ink-sketch .ink-drop { opacity: 1; animation: none !important; }
+}
+
+/* AI & tech projects block (see src/components/TechProjects.tsx) */
+.signal-tint { background: color-mix(in oklab, var(--hero-line) 14%, transparent); }
+@keyframes packet-run { 0% { left: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+.chain-packet { left: 0; opacity: 0; }
+.chain.is-run .chain-packet { animation: packet-run 2.8s cubic-bezier(.45, .05, .3, 1) forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .chain.is-run .chain-packet { animation: none; }
 }

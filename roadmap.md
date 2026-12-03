@@ -53,3 +53,8 @@
 - [x] "Now" line under the profile strip linking to Perspective; left section index (`SectionRail`, 1500px and up); scroll-linked reveal (`reveal-scroll`, CSS only).
 - [x] ES/FR/ZH entries added for all new strings in src/lib/portfolio-translations.ts.
 
+## 2026-12-02
+- [x] Added the financial data pipeline (SEC EDGAR, Python, Google BigQuery, Power BI) to "Personal AI & tech projects", linked to its Drive folder.
+- [x] Redesigned the AI & tech projects block (src/components/TechProjects.tsx): a dark panel with an interactive raw / staging / mart walkthrough of one real quarter (Apple, fiscal 2017), a cross-check bar (Nvidia, four quarters = TTM revenue) and flow diagrams for the two existing systems. Reduced-motion and keyboard (arrow keys on the layer tabs) supported.
+- [x] Added "SQL & Google BigQuery" to Tools & systems and BigQuery to the Core tools line; ES/FR/ZH translations added for all new text.
+

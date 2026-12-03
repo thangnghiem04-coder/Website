@@ -8,6 +8,7 @@ import contactBanner from "@/assets/contact-financial-banner.jpg";
 import { AboutMap } from "@/components/AboutMap";
 import { SectionRail } from "@/components/SectionRail";
 import { ReportsSketch } from "@/components/ReportsSketch";
+import { TechProjects } from "@/components/TechProjects";
 
 
 const workUrl = "https://drive.google.com/drive/folders/1YH5NBk6iQbgFOnCuQ5Le84UC7RR0V1jy?usp=drive_link";
@@ -31,6 +32,7 @@ const certificateUrl = "https://drive.google.com/file/d/17CrbHGanr_7B2MYjfP4hU6M
 const cvUrl = "https://drive.google.com/file/d/1IJQkYcHJTz41ZHBT3L8vzLLXrFzwiMGU/view?usp=sharing";
 const pipelineUrl = "https://drive.google.com/file/d/1_HXo-0VReNzRqQWIwisGPuPj7gYIzRon/view?usp=sharing";
 const repoUrl = "https://github.com/thangnghiem04-coder/Website";
+const dataPipelineUrl = "https://drive.google.com/drive/folders/1uyMELzcV6rtBYTxnsAbKjL9XwGD9lI9D";
 
 const languageOptions: { code: PortfolioLanguage; label: string; shortLabel: string }[] = [
   { code: "en", label: "English", shortLabel: "EN" },
@@ -108,7 +110,7 @@ function LanguageMenu({ language, onChange }: { language: PortfolioLanguage; onC
 const glance = [
   ["Education", "Business Administration — Aalto & Tampere University"],
   ["Academic load", "190 ECTS completed in two years"],
-  ["Core tools", "Advanced Excel · Stata · SPSS · Python · SQL · Git & Cloud Deployment"],
+  ["Core tools", "Advanced Excel · Stata · SPSS · Python · SQL · BigQuery · Git & Cloud Deployment"],
   ["Status", "Based in Hanoi, Vietnam • Open to global remote, hybrid, or on-site roles"],
 ];
 
@@ -136,11 +138,6 @@ const roles: { title: string; org: string; place: string; period: string; points
       ["Executive reporting", "Translate quantitative findings into structured summaries and visual charts for multi-stakeholder project reviews."],
     ],
   },
-];
-
-const aiProjects: [string, string][] = [
-  ["Portfolio development & deployment", "Designed and deployed the personal portfolio website using AI-assisted UI workflows, GitHub for version control, and Cloudflare Pages for fast hosting and continuous deployment."],
-  ["Automated job hunting system", "Built an automated job-discovery pipeline running on an Oracle Cloud server, powered by Python, Playwright for web automation, and integrated with Claude API and Gemini code assistance to streamline application tracking and sourcing."],
 ];
 
 export const Route = createFileRoute("/")({
@@ -199,6 +196,15 @@ const tools: { name: string; note: string; points: string[] }[] = [
       "Data processing & scripting: automated data cleaning, structured scraping, and analytical pipelines built in Python.",
       "Browser & workflow automation: headless web automation and task pipelines powered by Playwright.",
       "AI API integration: connecting LLM APIs (Claude, Gemini) for automated filtering, summarization, and structured extraction.",
+    ],
+  },
+  {
+    name: "SQL & Google BigQuery",
+    note: "Cloud Data Warehousing",
+    points: [
+      "Cloud data warehouse: designed raw, staging and mart layers in Google BigQuery and loaded 5,808 SEC filing rows with Python (pandas-gbq).",
+      "Analytical SQL: window functions for de-duplication and rolling twelve-month totals, pivots, self-joins for year-over-year growth, and data-quality checks.",
+      "BI output: shaped the final tables for Power BI and built a four-visual dashboard comparing growth and profitability.",
     ],
   },
   {
@@ -427,15 +433,7 @@ function Index() {
               </article>)}
             </div>
 
-            <h3 className="mt-20 text-xs font-semibold uppercase tracking-[0.18em] text-accent">Personal AI &amp; tech projects</h3>
-            <div className="reveal-scroll mt-8 grid gap-px border border-border bg-border md:grid-cols-2">
-              {aiProjects.map(([heading, detail], i) => <article key={heading} className="bg-background/60 p-6 transition-colors hover:bg-card md:p-8">
-                <p className="font-meta text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
-                <h4 className="mt-3 font-display text-2xl leading-tight">{heading}</h4>
-                <p className="mt-4 text-sm leading-7 text-muted-foreground">{detail}</p>
-                {(i === 0 || i === 1) && <a href={i === 0 ? repoUrl : pipelineUrl} target="_blank" rel="noreferrer" className="group mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-accent hover:text-foreground">{i === 0 ? "View on GitHub" : "View sample pipeline work"} <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/></a>}
-              </article>)}
-            </div>
+            <TechProjects dataPipelineUrl={dataPipelineUrl} jobPipelineUrl={pipelineUrl} repoUrl={repoUrl} />
 
             <h3 className="mt-20 text-xs font-semibold uppercase tracking-[0.18em] text-accent">Tools &amp; systems</h3>
             <div className="mt-8 border-t border-border">{tools.map((tool, i) => <ToolRow key={tool.name} tool={tool} index={i} expanded={activeTool === i} onToggle={() => setActiveTool(activeTool === i && window.matchMedia("(hover: none)").matches ? null : i)} onEnter={() => setActiveTool(i)} onLeave={() => setActiveTool((current) => current === i ? null : current)}/>)}</div>
